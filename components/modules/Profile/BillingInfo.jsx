@@ -98,9 +98,10 @@ export default function BillingInfo({ user, statusColor }) {
                                     </div>
 
                                     {pkg.shortNote && (
-                                        <p className="text-sm text-gray-500 mb-3 leading-relaxed">
-                                            {pkg.shortNote}
-                                        </p>
+                                        // <p className="text-sm text-gray-500 mb-3 leading-relaxed">
+                                        //     {pkg.shortNote}
+                                        // </p>
+                                        <img src={pkg.shortNote} alt="image" />
                                     )}
 
                                     <div className="flex items-center gap-2">
