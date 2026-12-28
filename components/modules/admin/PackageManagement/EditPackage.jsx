@@ -13,6 +13,7 @@ import { useForm } from 'react-hook-form';
 import { useParams, useRouter } from 'next/navigation';
 import useToaster from '@/components/hooks/useToaster';
 import { useGetPackageByIdQuery, useUpdatePackageByIDMutation } from '@/store/admin/package';
+import FormFileUpload from '@/Forms/FormFileUpload';
 
 const EditPackage = () => {
     const router = useRouter();
@@ -88,11 +89,16 @@ const EditPackage = () => {
                         required
                     />
                     <div className='lg:col-span-2'>
-                        <FormTextarea
+                        {/* <FormTextarea
                             name="shortNote"
                             label="Short note"
                             placeholder='Best for small restaurants'
                             rows={3}
+                        /> */}
+                        <FormFileUpload
+                            name="shortNote"
+                            label="Bkash QR Code"
+                            valueKey="url"
                         />
                     </div>
                     <FormRadioGroup
