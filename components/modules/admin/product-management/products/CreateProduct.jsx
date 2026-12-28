@@ -85,7 +85,7 @@ const CreateProduct = () => {
                     />
                     <FormFileUpload
                         name="imageUrl"
-                        label="Category Image"
+                        label="Menu Image"
                         valueKey="url"
                     />
                     <div className='flex flex-col gap-5'>
