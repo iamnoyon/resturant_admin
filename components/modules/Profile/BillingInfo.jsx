@@ -119,16 +119,15 @@ export default function BillingInfo({ user, statusColor }) {
         </div>
 
         {/* Small QR Image */}
-        {pkg.shortNote && (
-            <div className="flex h-56 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-1">
-    <img
-        src={pkg.shortNote}
-        alt={`${pkg.packageName} payment QR`}
-        className="h-full w-full object-contain"
-    />
-</div>
-        )}
-
+       {pkg.shortNote && (
+    <div className="h-80 w-60 shrink-0">
+        <img
+            src={pkg.shortNote}
+            alt={`${pkg.packageName} payment QR`}
+            className="h-full w-full object-contain"
+        />
+    </div>
+)}
     </div>
 </div>
                             );
