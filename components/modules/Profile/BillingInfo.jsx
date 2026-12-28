@@ -12,6 +12,7 @@ import Loading from "@/components/common/Loading";
 export default function BillingInfo({ user, statusColor }) {
     const [selectedPackage, setSelectedPackage] = useState(null);
     const [qrPackage, setQrPackage] = useState(null);
+    const [transactionNumbers, setTransactionNumbers] = useState({});
 
     const [triggerList, { data: packageList, isLoading }] =
         useLazyGetPackageListQuery();
@@ -196,6 +197,32 @@ export default function BillingInfo({ user, statusColor }) {
                                             View QR Code
                                         </button>
                                     )}
+                                    {/* bKash Transaction Number */}
+<div
+    className="mt-4"
+    onClick={(e) => e.stopPropagation()}
+>
+    <label
+        htmlFor={`transaction-${pkg.id}`}
+        className="mb-2 block text-sm font-semibold text-gray-700"
+    >
+        bKash Transaction No.
+    </label>
+
+    <input
+        id={`transaction-${pkg.id}`}
+        type="text"
+        placeholder="Enter bKash Transaction No."
+        value={transactionNumbers[pkg.id] || ""}
+        onChange={(e) =>
+            setTransactionNumbers((prev) => ({
+                ...prev,
+                [pkg.id]: e.target.value
+            }))
+        }
+        className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+    />
+</div>
                                 </div>
                             );
                         })}
