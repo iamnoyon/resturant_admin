@@ -100,7 +100,7 @@ export default function BillingInfo({ user, statusColor }) {
                                 : "cursor-not-allowed bg-gray-100 text-gray-400"
                         }`}
                     >
-                        {isPaying ? "Processing..." : "Continue to Payment"}
+                        {isPaying ? "Processing..." : "Confirm Transaction"}
                     </button>
                 </div>
             </div>
